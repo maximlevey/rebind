@@ -4,8 +4,8 @@ import Foundation
 ///
 /// One rule per line: `<trigger> <action> [app=<bundle id>]`, with `#` comments.
 ///
-///     button 3       key cmd+up
-///     key shift+f5   key cmd+r      app=com.google.Chrome
+///     key f5         key cmd+r
+///     button 3       key cmd+up     app=com.apple.finder
 enum ConfigFile {
     /// The config path: `$XDG_CONFIG_HOME/rebind/config`, else `~/.config/rebind/config`.
     static func defaultPath(environment: [String: String] = ProcessInfo.processInfo.environment) -> URL {
@@ -71,9 +71,10 @@ enum ConfigFile {
     static let example: String = """
     # rebind config: one rule per line.
     #   <trigger>      <action>        [app=<bundle id>]
-    # Find button numbers and key names with `rebind listen`.
+    # Find key names and button numbers with `rebind listen`. Rules without app= work in every app.
+    key f5             key cmd+r
+    key cmd+shift+d    key cmd+opt+d   app=com.apple.finder
     button 3           key cmd+up
-    button 4           key cmd+down    app=com.apple.finder
     """
 
     /// One rule from the words of a line.
