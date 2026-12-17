@@ -5,10 +5,10 @@ import Foundation
 struct Rebind: ParsableCommand {
     static let configuration: CommandConfiguration = .init(
         commandName: "rebind",
-        abstract: "Remap mouse buttons and keys on macOS.",
+        abstract: "Customise your keyboard and mouse on macOS from a config file.",
         discussion: """
         Common usage:
-            rebind listen                Show button numbers and key names as you press them
+            rebind listen                Show key names and button numbers as you press them
             rebind check                 Validate the config file
             rebind permissions --open    Grant the access rebind needs
             rebind run                   Remap input until stopped

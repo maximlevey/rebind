@@ -6,7 +6,7 @@ import Foundation
 struct ListenCommand: ParsableCommand {
     static let configuration: CommandConfiguration = .init(
         commandName: "listen",
-        abstract: "Print the button numbers and key names of input events, to find what to map.",
+        abstract: "Print the key names and button numbers of input events, to find what to map.",
         discussion: "Changes nothing. Press Control-C to stop."
     )
 
@@ -24,7 +24,7 @@ struct ListenCommand: ParsableCommand {
             }
             return event
         }
-        Printer.ohai("Listening: press buttons or keys, Control-C to stop")
+        Printer.ohai("Listening: press keys or buttons, Control-C to stop")
         withExtendedLifetime(tap) {
             RunLoop.main.run()
         }

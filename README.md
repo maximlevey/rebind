@@ -4,7 +4,7 @@
 [![MIT License](https://img.shields.io/github/license/maximlevey/rebind)](LICENSE)
 ![macOS 12+](https://img.shields.io/badge/macOS-12%2B-blue)
 
-Remap mouse buttons and keys on macOS from a config file.
+Customise your keyboard and mouse on macOS from a config file.
 
 ```sh
 brew install maximlevey/tap/rebind
@@ -14,27 +14,36 @@ brew install maximlevey/tap/rebind
 
 ### What does rebind do?
 
-`rebind` replaces mouse buttons and keys with other keys or shortcuts. For example, it can make a mouse's thumb button press ⌘↑, but only in Finder. Anything your config doesn't name passes through untouched.
+`rebind` remaps keys and shortcuts to other keys and shortcuts, and does the same for extra mouse buttons. Each rule works in every app, unless you limit it to one app. For example:
+
+- make a key such as F5 send a shortcut such as ⌘R
+- give a shortcut a different meaning in one app
+- make a mouse's side buttons send keyboard shortcuts
+
+Anything your config doesn't name passes through untouched.
 
 ## Set it up
 
-1. **Find what to map.** Run `rebind listen` and press the buttons and keys you want to change. It prints each one the way the config file writes it:
+1. **Find what to map.** Run `rebind listen` and press the keys and buttons you want to change. It prints each one the way the config file writes it:
 
    ```console
    $ rebind listen
-   ==> Listening: press buttons or keys, Control-C to stop
-   button 3    app=com.apple.finder
+   ==> Listening: press keys or buttons, Control-C to stop
    key shift+f5    (code 96)    app=com.google.Chrome
+   button 3    app=com.apple.finder
    ```
 
 2. **Write the config** at `~/.config/rebind/config`. If you set `$XDG_CONFIG_HOME`, it goes in that folder instead:
 
    ```
    # <trigger>      <action>        [app=<bundle id>]
-   button 3         key cmd+up
-   button 4         key cmd+down    app=com.apple.finder
-   key shift+f5     key cmd+r       app=com.google.Chrome
+   key f5           key cmd+r                              # every app
+   key ctrl+left    key opt+left                           # every app
+   key cmd+shift+d  key cmd+opt+d   app=com.apple.finder   # Finder only
+   button 3         key cmd+up                             # every app
    ```
+
+   A rule without `app=` works in every app.
 
    Check it with `rebind check`.
 
@@ -55,10 +64,10 @@ One rule per line. A `#` starts a comment.
 
 | Part        | Written as                     | Notes                                                                                       |
 | ----------- | ------------------------------ | ------------------------------------------------------------------------------------------- |
-| Mouse button | `button <n>`                  | 2 is the middle button, 3 and up are side buttons. 0 and 1 (left, right) can't be remapped. |
 | Key          | `key <mods>+<key>`            | Matches only with exactly those modifiers.                                                  |
+| Mouse button | `button <n>`                  | 2 is the middle button, 3 and up are side buttons. 0 and 1 (left, right) can't be remapped. |
 | Action       | `key <mods>+<key>`            | Held down for as long as the trigger is held.                                               |
-| App scope    | `app=<bundle id>`             | Only when that app is in front. Overrides a rule for the same trigger without `app=`.       |
+| App scope    | `app=<bundle id>`             | Optional. Only when that app is in front, overriding an all-apps rule for the same trigger. |
 
 Modifiers are `cmd`, `shift`, `opt` (or `alt`) and `ctrl`. Keys are letters, digits, punctuation, `f1` to `f20`, `up`, `down`, `left`, `right`, `return`, `tab`, `space`, `delete`, `forwarddelete`, `escape`, `home`, `end`, `pageup` and `pagedown`. You can also use any key code as a number, such as `0x7E`.
 
