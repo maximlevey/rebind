@@ -1,0 +1,32 @@
+name: Build
+on:
+  push:
+    paths: ["**.swift", "Package.swift", "Package.resolved", ".github/workflows/build.yml"]
+    branches: [main]
+  pull_request:
+    paths: ["**.swift", "Package.swift", "Package.resolved", ".github/workflows/build.yml"]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
+      - name: Verify
+        run: |
+          file .build/debug/rebind
+          .build/debug/rebind --version
+      - name: Build and verify universal release
+        run: |
+          swift build --configuration release --arch arm64 --arch x86_64
+          BIN_PATH="$(swift build --configuration release --arch arm64 --arch x86_64 --show-bin-path)/rebind"
+          lipo "$BIN_PATH" -verify_arch arm64 x86_64
+          "$BIN_PATH" --version
